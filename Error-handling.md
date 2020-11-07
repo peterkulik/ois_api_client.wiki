@@ -15,4 +15,4 @@ except ois.GeneralError as err:
 except Exception as err:
     print(err)
 ```
-![](https://raw.g``ithubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_error_response.svg)
+![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_error_response.svg)
