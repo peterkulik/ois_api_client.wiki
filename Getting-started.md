@@ -10,7 +10,7 @@ pip install ois_api_client
 import ois_api_client as ois
 ```
 _Explicit is better than implicit_
-## Creat an instance of the Client
+## Initalize a Client
 ```python
 client = ois.Client(
     uri='https://api-test.onlineszamla.nav.gov.hu/invoiceService/v3',    
