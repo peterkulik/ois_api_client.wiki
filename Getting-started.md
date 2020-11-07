@@ -45,10 +45,30 @@ software = ois.Software(
     dev_country_code='your_software_dev_country_code',
     dev_tax_number='yourc_software_dev_tax_number')
 ```
-Header has to be initalized for all requests, because it has to contain a unique request id and the actual time.
+Header has to be initalized for all requests, because it has to contain a unique request identifier and actual time.
 ```python
-header=ois.BasicHeader(
-        request_id='your_generated_unique_request_id',
-        timestamp=datetime.now().astimezone(tz=timezone.utc)
+header = ois.BasicHeader(
+    request_id='your_generated_unique_request_id',
+    timestamp=datetime.now().astimezone(tz=timezone.utc)
 )
+```
+An example of usage for these general parameters
+```python
+def generate_request_id():
+    return datetime.now().strftime("%Y%m%dT%H%M%S%f")
+
+
+def get_timestamp():
+    return datetime.now().astimezone(tz=timezone.utc)
+
+# todo: Create client, user, software...
+
+req = ois.TokenExchangeRequest(
+    header=ois.BasicHeader(request_id=generate_request_id(), timestamp=get_timestamp()),
+    user=user,
+    software=software
+)
+
+response = client.token_exchange(req)
+# ...
 ```
