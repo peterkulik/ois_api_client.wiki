@@ -45,3 +45,10 @@ software = ois.Software(
     dev_country_code='your_software_dev_country_code',
     dev_tax_number='yourc_software_dev_tax_number')
 ```
+Header has to be initalized for all requests, because it has to contain a unique request id and the actual time.
+```python
+header=ois.BasicHeader(
+        request_id='your_generated_unique_request_id',
+        timestamp=datetime.now().astimezone(tz=timezone.utc)
+)
+```
