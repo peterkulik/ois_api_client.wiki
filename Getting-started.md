@@ -52,7 +52,7 @@ header = ois.BasicHeader(
     timestamp=datetime.now().astimezone(tz=timezone.utc)
 )
 ```
-An example of usage for these general parameters
+An example for the usage of these general parameters
 ```python
 def generate_request_id():
     return datetime.now().strftime("%Y%m%dT%H%M%S%f")
