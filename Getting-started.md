@@ -13,7 +13,8 @@ _Explicit is better than implicit_
 ## Initalize a Client
 ```python
 client = ois.Client(
-    uri='https://api-test.onlineszamla.nav.gov.hu/invoiceService/v3',    
+    uri='https://api-test.onlineszamla.nav.gov.hu/invoiceService/v3',
+    # https://api.onlineszamla.nav.gov.hu/invoiceService/v3,
     signature_key='your_signature_key',
     replacement_key='youre_replacement_key',
     password='your_password'
