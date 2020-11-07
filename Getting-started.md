@@ -29,4 +29,4 @@ All requests expects three general parameters.
 * user: ois.UserHeader
 * software: ois.Software
 
-Two of them typically need to be initalized only once. They can be passed to any of online invoice API requests.
+Two of them (user, software) typically need to be initalized only once. They can be passed to any of online invoice API requests.
