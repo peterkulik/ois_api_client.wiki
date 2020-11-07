@@ -63,12 +63,12 @@ def get_timestamp():
 
 # todo: Create client, user, software...
 
-req = ois.TokenExchangeRequest(
+request = ois.TokenExchangeRequest(
     header=ois.BasicHeader(request_id=generate_request_id(), timestamp=get_timestamp()),
     user=user,
     software=software
 )
 
-response = client.token_exchange(req)
+response = client.token_exchange(request)
 # ...
 ```
