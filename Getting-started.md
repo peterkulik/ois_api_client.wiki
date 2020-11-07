@@ -29,6 +29,8 @@ All requests expects three general parameters.
 * user: ois.UserHeader
 * software: ois.Software
 
+![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_parameters.svg)
+
 Two of them (user, software) typically need to be initalized only once. They can be passed to any of online invoice API requests.
 ```python
 user = ois.UserHeader(
@@ -52,7 +54,6 @@ header = ois.BasicHeader(
     timestamp=datetime.now().astimezone(tz=timezone.utc)
 )
 ```
-![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_parameters.svg)
 An example for the usage of these general parameters
 ```python
 def generate_request_id():
