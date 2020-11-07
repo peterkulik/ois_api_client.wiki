@@ -51,8 +51,8 @@ header = ois.BasicHeader(
     request_id='your_generated_unique_request_id',
     timestamp=datetime.now().astimezone(tz=timezone.utc)
 )
-![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_parameters.svg)
 ```
+![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_parameters.svg)
 An example for the usage of these general parameters
 ```python
 def generate_request_id():
