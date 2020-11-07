@@ -5,7 +5,7 @@
 pip install ois_api_client
 ```
 # Usage
-## Import the client
+## Import the api client package
 ```python
 import ois_api_client as ois
 ```
@@ -30,3 +30,18 @@ All requests expects three general parameters.
 * software: ois.Software
 
 Two of them (user, software) typically need to be initalized only once. They can be passed to any of online invoice API requests.
+```python
+user = ois.UserHeader(
+    login='your_login',
+    tax_number='your_taxnumbers_first_8_character')
+
+software = ois.Software(
+    id='your_software_id',
+    name='your_software_name',
+    operation=ois.SoftwareOperation.LOCAL_SOFTWARE,
+    main_version='your_software_version',
+    dev_name='your_software_dev_name',
+    dev_contact='your_software_dev_email',
+    dev_country_code='your_software_dev_country_code',
+    dev_tax_number='yourc_software_dev_tax_number')
+```
