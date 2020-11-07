@@ -22,3 +22,11 @@ client = ois.Client(
 ```
 For production, use the production api's url:
 https://api.onlineszamla.nav.gov.hu/invoiceService/v3
+
+## General parameters
+All requests expects three general parameters.
+* header: ois.BasicHeader
+* user: ois.UserHeader
+* software: ois.Software
+
+Two of them typically need to be initalized only once. They can be passed to any of online invoice API requests.
