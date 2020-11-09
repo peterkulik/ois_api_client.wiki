@@ -23,3 +23,8 @@ https://onlineszamla.nav.gov.hu/dokumentaciok
 - query_invoice_digest
 - query_invoice_data
 - token_exchange
+
+
+***
+[Getting started](https://github.com/peterkulik/ois_api_client/wiki/Getting-started)
+***
