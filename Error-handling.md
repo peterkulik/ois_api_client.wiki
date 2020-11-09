@@ -16,5 +16,4 @@ except Exception as err:
     print(err)
 ```
 ![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_error_response.svg)
-
-![](https://www.python.org/static/community_logos/python-powered-w-100x40.png)
+[![Python Powered](https://www.python.org/static/community_logos/python-powered-w-100x40.png)](https://www.python.org/)
