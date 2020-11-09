@@ -74,3 +74,5 @@ request = ois.TokenExchangeRequest(
 response = client.token_exchange(request)
 # ...
 ```
+
+![](https://www.python.org/static/community_logos/python-powered-w-100x40.png)
