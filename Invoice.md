@@ -1,0 +1,1 @@
+![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/invoice.svg)
