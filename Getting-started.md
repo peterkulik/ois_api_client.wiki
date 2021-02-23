@@ -48,13 +48,13 @@ Use make_default_header_factory if you don't want to implement custom request id
 make_headers = make_default_header_factory(load_parameters=_)
 ```
 
-Use make_header_factory if you want to generate the request id and/or want to set the timestamp of the request
+OR use make_header_factory if you want to generate the request id and/or want to set the timestamp of the request
 ```python
 make_headers = make_header_factory(load_parameters=_)
 
 header, user_header = make_headers(
     'your_unique_request_id',
-    datetime.now()  # timestamp
+    datetime.now().astimezone(tz=timezone.utc)  # timestamp
 )
 ```
 
@@ -75,18 +75,9 @@ software = dto.Software(
 
 An example for the usage of these general parameters
 ```python
-def generate_request_id():
-    return datetime.now().strftime("%Y%m%dT%H%M%S%f")
-
-
-def get_timestamp():
-    return datetime.now().astimezone(tz=timezone.utc)
-
-# todo: Create client, user, software...
-
-request = ois.TokenExchangeRequest(
-    header=ois.BasicHeader(request_id=generate_request_id(), timestamp=get_timestamp()),
-    user=user,
+request = dto.BasicOnlineInvoiceRequest(
+    header=header,
+    user=user_header,
     software=software
 )
 
