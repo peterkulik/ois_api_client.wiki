@@ -27,21 +27,38 @@ All requests expects three general parameters.
 ![](https://raw.githubusercontent.com/peterkulik/ois_api_client/api-3.0/puml/svg/general_parameters.svg)
 
 Two of them (user, software) typically need to be initalized only once. They can be passed to any of online invoice API requests.
+To make easier of UserHeader and BasicHeader generation use one of our factory
 ```python
-user = ois.UserHeader(
-    login='your_login',
-    tax_number='your_taxnumbers_first_8_character')
+import ois_api_client as ois
+from ois_api_client.header_factory import make_default_header_factory
 
-software = ois.Software(
-    id='your_software_id',
-    name='your_software_name',
-    operation=ois.SoftwareOperation.LOCAL_SOFTWARE, # or ois.SoftwareOperation.ONLINE_SERVICE
-    main_version='your_software_version',
-    dev_name='your_software_dev_name',
-    dev_contact='your_software_dev_email',
-    dev_country_code='your_software_dev_country_code',
-    dev_tax_number='yourc_software_dev_tax_number')
+def _() -> ois.HeaderFactoryParameters:
+    """Loads online invoice api authentication settings
+    Although this example uses fix values, you can use your secure custom solution to load your settings"""
+    return ois.HeaderFactoryParameters(
+        login='your_login',
+        tax_number='your_tax_number',
+        password='your_password',
+        signature_key='your_signature_key'
+    )
 ```
+
+Use make_default_header_factory if you don't want to implement custom request id generation and timestamp
+```python
+make_headers = make_default_header_factory(load_parameters=_)
+```
+
+Use make_header_factory if you want to generate the request id and/or want to set the timestamp of the request
+```python
+make_headers = make_header_factory(load_parameters=_)
+
+header, user_header = make_headers(
+    'your_unique_request_id',
+    datetime.now()  # timestamp
+)
+```
+
+
 Header has to be initalized for all requests, because it has to contain a unique request identifier and actual time.
 ```python
 header = ois.BasicHeader(
