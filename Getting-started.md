@@ -58,14 +58,21 @@ header, user_header = make_headers(
 )
 ```
 
-
-Header has to be initalized for all requests, because it has to contain a unique request identifier and actual time.
+Software is a "static" parameter
 ```python
-header = ois.BasicHeader(
-    request_id='your_generated_unique_request_id',
-    timestamp=datetime.now().astimezone(tz=timezone.utc)
-)
+from ois_api_client.v3_0 import dto
+
+software = dto.Software(
+    software_id='HUU10000000TESTNUM',
+    software_name='SuperSoftware',
+    software_operation=dto.SoftwareOperation.LOCAL_SOFTWARE,
+    software_main_version='1.0',
+    software_dev_name='John Doe',
+    software_dev_contact='info@johndoe.com',
+    software_dev_country_code='HU',
+    software_dev_tax_number='12345678')
 ```
+
 An example for the usage of these general parameters
 ```python
 def generate_request_id():
