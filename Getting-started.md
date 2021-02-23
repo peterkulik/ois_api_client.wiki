@@ -8,17 +8,12 @@ pip install ois_api_client
 ## Import the api client package
 ```python
 import ois_api_client as ois
+from ois_api_client.v3_0 import dto, deserialization
 ```
 _Explicit is better than implicit_
 ## Initalize a Client
 ```python
-client = ois.Client(
-    uri='https://api-test.onlineszamla.nav.gov.hu/invoiceService/v3',
-    # https://api.onlineszamla.nav.gov.hu/invoiceService/v3,
-    signature_key='your_signature_key',
-    replacement_key='youre_replacement_key',
-    password='your_password'
-)
+client = ois.Client(uri='https://api-test.onlineszamla.nav.gov.hu/invoiceService/v3')
 ```
 For production, use the production api's url:
 https://api.onlineszamla.nav.gov.hu/invoiceService/v3
